@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraMind - Personalised AI-Assisted Mental Wellness Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & THEME SETUP
+       ========================================================================== */
+    :root {
+      --bg-primary: #F8FAF9;
+      --bg-surface: #FFFFFF;
+      --bg-surface-elevated: #F0F4F2;
+      --bg-card: #FFFFFF;
+      --bg-accent: #E8F0EC;
+      
+      --text-primary: #1E2925;
+      --text-secondary: #52635C;
+      --text-muted: #7E9188;
+      --text-light: #FFFFFF;
+      
+      --brand-primary: #2D5A4C;
+      --brand-primary-hover: #23473C;
+      --brand-soft: #84A99C;
+      --brand-light: #E2ECE9;
+      
+      --accent-lavender: #7B68EE;
+      --accent-lavender-light: #F0EEFF;
+      --accent-amber: #D97706;
+      --accent-amber-light: #FEF3C7;
+      --accent-rose: #E11D48;
+      --accent-rose-light: #FFE4E6;
+      --accent-blue: #2563EB;
+      --accent-blue-light: #DBEAFE;
+      
+      --border-light: #E1E8E4;
+      --border-focus: #84A99C;
+      
+      --shadow-sm: 0 2px 4px rgba(30, 41, 37, 0.04);
+      --shadow-md: 0 8px 16px rgba(30, 41, 37, 0.06);
+      --shadow-lg: 0 16px 32px rgba(30, 41, 37, 0.08);
+      
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+      
+      --transition-fast: 0.15s ease;
+      --transition-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-slow: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+
+      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+    }
+
+    body.dark-theme {
+      --bg-primary: #121816;
+      --bg-surface: #1A221F;
+      --bg-surface-elevated: #242E2A;
+      --bg-card: #1A221F;
+      --bg-accent: #23312B;
+      
+      --text-primary: #E8ECEA;
+      --text-secondary: #A0B0A8;
+      --text-muted: #6B7C74;
+      
+      --brand-primary: #528A78;
+      --brand-primary-hover: #639E8C;
+      --brand-light: #1E2D27;
+      --border-light: #2A3832;
+    }
+
+    body.high-contrast {
+      --bg-primary: #FFFFFF;
+      --bg-surface: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --text-primary: #000000;
+      --text-secondary: #111111;
+      --border-light: #000000;
+      --brand-primary: #004D40;
+    }
+
+    body.dyslexia-font {
+      --font-main: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-main);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    img { max-width: 100%; display: block; }
+
+    /* Layout structure */
+    #app-container {
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
+    }
+
+    .app-main {
+      display: flex;
+      flex: 1;
+      position: relative;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: 260px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem 1rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 100;
+      transition: transform var(--transition-normal);
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--brand-primary), var(--brand-soft));
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.25rem;
+      box-shadow: 0 4px 12px rgba(45, 90, 76, 0.2);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .nav-item button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all var(--transition-fast);
+    }
+
+    .nav-item button:hover {
+      background: var(--bg-surface-elevated);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active button {
+      background: var(--brand-light);
+      color: var(--brand-primary);
+      font-weight: 600;
+    }
+
+    .nav-item button svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border-light);
+      padding-top: 1rem;
+    }
+
+    /* Safety Banner Persistent Top Bar */
+    .safety-top-bar {
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 0.5rem 1.5rem;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #FCD34D;
+      z-index: 200;
+    }
+
+    .safety-top-bar a {
+      text-decoration: underline;
+      font-weight: 600;
+      margin-left: 0.5rem;
+    }
+
+    /* Content Area */
+    .content-area {
+      flex: 1;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      padding-bottom: 120px; /* Space for mini player */
+    }
+
+    /* Views */
+    .view-screen {
+      display: none;
+      animation: fadeIn var(--transition-normal);
+    }
+
+    .view-screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       3. UI COMPONENTS & BUTTONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all var(--transition-fast);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--brand-primary);
+      color: white;
+      box-shadow: 0 4px 12px rgba(45, 90, 76, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+    }
+
+    .btn-secondary:hover {
+      background: var(--border-light);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--brand-primary);
+      color: var(--brand-primary);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: var(--brand-light);
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.9rem;
+      font-size: 0.85rem;
+    }
+
+    .btn-lg {
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* Card styling */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-normal);
+    }
+
+    .card-interactive {
+      cursor: pointer;
+    }
+
+    .card-interactive:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand-soft);
+    }
+
+    .card-selected {
+      border: 2px solid var(--brand-primary);
+      background-color: var(--brand-light);
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-sage { background: var(--brand-light); color: var(--brand-primary); }
+    .badge-lavender { background: var(--accent-lavender-light); color: var(--accent-lavender); }
+    .badge-amber { background: var(--accent-amber-light); color: var(--accent-amber); }
+    .badge-rose { background: var(--accent-rose-light); color: var(--accent-rose); }
+
+    /* Form Inputs */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      transition: border-color var(--transition-fast);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+    }
+
+    /* Toggle switch */
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+    }
+
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: var(--border-light);
+      transition: .3s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px; width: 18px;
+      left: 4px; bottom: 4px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider { background-color: var(--brand-primary); }
+    input:checked + .slider:before { transform: translateX(22px); }
+
+    /* Grid Layout Helpers */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+
+    /* Caution Panel */
+    .caution-panel {
+      background: var(--accent-amber-light);
+      border-left: 4px solid var(--accent-amber);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-sm);
+      margin: 1rem 0;
+      color: #78350F;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    /* Waveform visual animation */
+    .waveform-visual {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 24px;
+    }
+
+    .waveform-bar {
+      width: 3px;
+      height: 100%;
+      background: var(--brand-soft);
+      border-radius: 3px;
+      animation: wave 1.2s ease-in-out infinite alternate;
+    }
+
+    .waveform-bar:nth-child(2) { animation-delay: 0.2s; }
+    .waveform-bar:nth-child(3) { animation-delay: 0.4s; }
+    .waveform-bar:nth-child(4) { animation-delay: 0.1s; }
+    .waveform-bar:nth-child(5) { animation-delay: 0.3s; }
+
+    @keyframes wave {
+      0% { height: 20%; }
+      100% { height: 100%; }
+    }
+
+    /* Floating Mini Audio Player */
+    .mini-player {
+      position: fixed;
+      bottom: 0;
+      left: 260px;
+      right: 0;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-light);
+      padding: 0.75rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+      z-index: 150;
+      transition: transform var(--transition-normal);
+    }
+
+    .mini-player.hidden { transform: translateY(100%); }
+
+    /* Modal Overlay */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-fast);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-container {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      max-width: 550px;
+      width: 90%;
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(20px);
+      transition: transform var(--transition-fast);
+    }
+
+    .modal-overlay.active .modal-container {
+      transform: translateY(0);
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      z-index: 400;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .toast {
+      background: var(--text-primary);
+      color: var(--text-light);
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* Mobile Responsive adjustments */
+    @media (max-width: 992px) {
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .sidebar { width: 80px; padding: 1rem 0.5rem; }
+      .brand-title, .nav-text { display: none; }
+      .mini-player { left: 80px; }
+    }
+
+    @media (max-width: 768px) {
+      #app-container { flex-direction: column; }
+      .app-main { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: fixed;
+        bottom: 0;
+        top: auto;
+        flex-direction: row;
+        border-right: none;
+        border-top: 1px solid var(--border-light);
+        padding: 0.5rem 1rem;
+        z-index: 200;
+      }
+      .sidebar-footer, .brand-header { display: none; }
+      .nav-list { flex-direction: row; justify-content: space-around; width: 100%; }
+      .nav-item button { flex-direction: column; gap: 0.2rem; font-size: 0.7rem; padding: 0.4rem; }
+      .content-area { padding: 1rem; padding-bottom: 140px; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .mini-player { left: 0; bottom: 60px; padding: 0.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="app-container">
+  <!-- Persistent Safety Top Disclaimer -->
+  <div class="safety-top-bar">
+    <span><strong>General Wellness Tool:</strong> Not medical diagnosis or therapy. If in crisis, call emergency services immediately.</span>
+    <div>
+      <a href="#" onclick="switchView('safety'); return false;">Safety & Crisis Info</a>
+    </div>
+  </div>
+
+  <div class="app-main">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand-header">
+          <div class="brand-logo">A</div>
+          <span class="brand-title">AuraMind</span>
+        </div>
+        <ul class="nav-list">
+          <li class="nav-item active" data-view="landing">
+            <button onclick="switchView('landing')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span class="nav-text">Home</span>
+            </button>
+          </li>
+          <li class="nav-item" data-view="dashboard">
+            <button onclick="switchView('dashboard')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+              <span class="nav-text">Dashboard</span>
+            </button>
+          </li>
+          <li class="nav-item" data-view="builder">
+            <button onclick="switchView('builder')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+              <span class="nav-text">Create Session</span>
+            </button>
+          </li>
+          <li class="nav-item" data-view="sound-therapy">
+            <button onclick="switchView('sound-therapy')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              <span class="nav-text">Sound Therapy</span>
+            </button>
+          </li>
+          <li class="nav-item" data-view="saved-sessions">
+            <button onclick="switchView('saved-sessions')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+              <span class="nav-text">Saved Sessions</span>
+            </button>
+          </li>
+          <li class="nav-item" data-view="voice-profile">
+            <button onclick="switchView('voice-profile')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+              <span class="nav-text">Voice Profile</span>
+            </button>
+          </li>
+          <li class="nav-item" data-view="admin">
+            <button onclick="switchView('admin')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span class="nav-text">Admin</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+      <div class="sidebar-footer">
+        <button onclick="switchView('settings')" style="display:flex; align-items:center; gap:0.5rem; color:var(--text-secondary); font-size:0.9rem;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Dynamic Container -->
+    <main class="content-area">
+
+      <!-- ================= SCREEN 1: LANDING PAGE ================= -->
+      <section id="view-landing" class="view-screen active">
+        <div style="text-align: center; max-width: 800px; margin: 2rem auto 4rem auto;">
+          <span class="badge badge-sage" style="margin-bottom:1rem;">Generative Audio Wellness</span>
+          <h1 style="font-family: var(--font-serif); font-size: 3rem; margin-bottom: 1.5rem; line-height: 1.2;">
+            Personalised audio sessions for relaxation, reflection, sleep and positive change.
+          </h1>
+          <p style="color: var(--text-secondary); font-size: 1.15rem; margin-bottom: 2rem;">
+            AuraMind combines clinical wellness frameworks with simulated voice narration and therapeutic background soundscapes tailored to your exact emotional focus.
+          </p>
+          <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <button class="btn btn-primary btn-lg" onclick="switchView('builder')">Create a Session</button>
+            <button class="btn btn-secondary btn-lg" onclick="switchView('sound-therapy')">Explore Sound Therapy</button>
+          </div>
+        </div>
+
+        <!-- Practitioner Introduction Card -->
+        <div class="card" style="margin-bottom: 3rem; background: linear-gradient(135deg, var(--bg-card), var(--bg-accent)); border: 1px solid var(--border-light);">
+          <div style="display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;">
+            <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--brand-soft); display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white;">
+              Dr
+            </div>
+            <div style="flex: 1;">
+              <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.25rem;">
+                <h3 style="font-size: 1.2rem;">Dr. Elena Rostova's Voice Profile Active</h3>
+                <span class="badge badge-sage">Verified Practitioner</span>
+              </div>
+              <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                "Every script generated by AuraMind uses grounded therapeutic phrasing—offering gentle support, progressive relaxation, and actionable reflection."
+              </p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="switchView('voice-profile')">Configure Voice</button>
+          </div>
+        </div>
+
+        <!-- Service Preview Cards -->
+        <h2 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 1.5rem; text-align:center;">Tailored Modalities</h2>
+        <div class="grid-3" style="margin-bottom: 4rem;">
+          <div class="card card-interactive" onclick="startBuilderWithService('talk')">
+            <span class="badge badge-sage" style="margin-bottom: 0.75rem;">Reflective</span>
+            <h3 style="margin-bottom: 0.5rem;">Talk Therapy</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Supportive guided processing of daily stressors, overthinking, and emotional balance.</p>
+            <span style="color: var(--brand-primary); font-weight: 600; font-size: 0.9rem;">Start Session &rarr;</span>
+          </div>
+          <div class="card card-interactive" onclick="startBuilderWithService('meditation')">
+            <span class="badge badge-lavender" style="margin-bottom: 0.75rem;">Mindfulness</span>
+            <h3 style="margin-bottom: 0.5rem;">Guided Meditation</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Breathwork, somatic body scans, and present-moment grounding exercises.</p>
+            <span style="color: var(--brand-primary); font-weight: 600; font-size: 0.9rem;">Start Session &rarr;</span>
+          </div>
+          <div class="card card-interactive" onclick="startBuilderWithService('hypnosis')">
+            <span class="badge badge-amber" style="margin-bottom: 0.75rem;">Deep Relaxation</span>
+            <h3 style="margin-bottom: 0.5rem;">Hypnosis</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Suggestion-based habit support, confidence resets, and subconscious reframing.</p>
+            <span style="color: var(--brand-primary); font-weight: 600; font-size: 0.9rem;">Start Session &rarr;</span>
+          </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div style="max-width: 800px; margin: 0 auto 3rem auto;">
+          <h2 style="font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 1.5rem; text-align:center;">Frequently Asked Questions</h2>
+          <div class="card" style="display:flex; flex-direction:column; gap:1rem;">
+            <div>
+              <strong>Is this a substitute for licensed therapy?</strong>
+              <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:0.25rem;">No. AuraMind is designed for general wellness, relaxation, and habit support. It does not provide medical diagnoses or crisis intervention.</p>
+            </div>
+            <hr style="border:none; border-top:1px solid var(--border-light)">
+            <div>
+              <strong>How is the audio generated?</strong>
+              <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:0.25rem;">Scripts are generated using structured wellness templates and synthesized through speech synthesis mixed with dynamic web audio background soundscapes.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 2: MULTI-STEP SESSION BUILDER ================= -->
+      <section id="view-builder" class="view-screen">
+        <!-- Progress Steps Header -->
+        <div style="margin-bottom: 2rem;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+            <h2 id="builder-step-title" style="font-family: var(--font-serif);">Step 1: Select Service</h2>
+            <span id="builder-step-indicator" style="color: var(--text-muted); font-size: 0.9rem;">Step 1 of 5</span>
+          </div>
+          <div style="width: 100%; height: 6px; background: var(--border-light); border-radius: var(--radius-full); overflow: hidden;">
+            <div id="builder-progress-bar" style="width: 20%; height: 100%; background: var(--brand-primary); transition: width var(--transition-normal);"></div>
+          </div>
+        </div>
+
+        <!-- BUILDER STEP 1: SERVICE SELECTION -->
+        <div id="builder-step-1" class="builder-step">
+          <div class="grid-3">
+            <div class="card card-interactive service-card" onclick="selectService('talk')">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                <h3>Talk Therapy</h3>
+                <span class="badge badge-sage">Reflective</span>
+              </div>
+              <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:1rem;">A supportive, reflective session designed to guide you through thoughts, emotions, and practical coping perspectives.</p>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Format: Guided monologue & framing</span>
+            </div>
+
+            <div class="card card-interactive service-card" onclick="selectService('meditation')">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                <h3>Guided Meditation</h3>
+                <span class="badge badge-lavender">Somatic</span>
+              </div>
+              <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:1rem;">Focused on breathing, bodily awareness, grounding, visualization, and present-moment relaxation.</p>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Format: Breathwork & pauses</span>
+            </div>
+
+            <div class="card card-interactive service-card" onclick="selectService('hypnosis')">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                <h3>Hypnosis</h3>
+                <span class="badge badge-amber">Deep State</span>
+              </div>
+              <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:1rem;">Guided relaxation and suggestion-based experience for positive habit support and subconscious focus.</p>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Format: Progressive induction</span>
+            </div>
+
+            <div class="card card-interactive service-card" onclick="selectService('sound')">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                <h3>Sound Therapy</h3>
+                <span class="badge badge-sage">Ambient</span>
+              </div>
+              <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:1rem;">Non-verbal continuous audio experience using synthesized noise and natural soundscapes.</p>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Format: Audio soundscape only</span>
+            </div>
+
+            <div class="card card-interactive service-card" onclick="selectService('sleep')">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                <h3>Sleep Therapy</h3>
+                <span class="badge badge-lavender">Bedtime</span>
+              </div>
+              <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:1rem;">Slow-paced bedtime session intended to support body relaxation and healthy sleep routines.</p>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Format: Slow voice & fade-out</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BUILDER STEP 2: PRESENTING PROBLEM SELECTION -->
+        <div id="builder-step-2" class="builder-step" style="display:none;">
+          <div style="margin-bottom: 1.5rem;">
+            <input type="text" id="problem-search" class="form-control" placeholder="Search 50 presenting concerns (e.g., anxiety, overthinking, sleep...)" oninput="filterProblems()">
+          </div>
+
+          <!-- Problem Categories Tabs -->
+          <div id="problem-categories-list" style="display:flex; flex-direction:column; gap:1.5rem;">
+            <!-- Rendered Dynamically via JavaScript -->
+          </div>
+
+          <div id="sensitive-caution-panel" class="caution-panel" style="display:none; margin-top:1.5rem;">
+            <div>
+              <strong>Caution Note:</strong>
+              <p style="font-size:0.85rem;">You selected a sensitive concern. AuraMind sessions provide supportive relaxation strategies only. If you are experiencing acute psychological distress, please consider consulting a licensed therapist.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BUILDER STEP 3: DURATION SELECTION -->
+        <div id="builder-step-3" class="builder-step" style="display:none;">
+          <div class="grid-2">
+            <div class="card card-interactive duration-card" onclick="selectDuration('1min', 120)">
+              <h3>1 Minute</h3>
+              <p style="color:var(--text-secondary); margin:0.5rem 0;">Quick grounding reset, breathing pause, or short affirmative alignment.</p>
+              <span class="badge badge-sage">~100 - 140 words</span>
+            </div>
+            <div class="card card-interactive duration-card" onclick="selectDuration('3-5min', 300)">
+              <h3>3 - 5 Minutes</h3>
+              <p style="color:var(--text-secondary); margin:0.5rem 0;">Brief meditation, emotional grounding, or confidence priming session.</p>
+              <span class="badge badge-sage">~350 - 650 words</span>
+            </div>
+            <div class="card card-interactive duration-card" onclick="selectDuration('10min', 600)">
+              <h3>10 Minutes</h3>
+              <p style="color:var(--text-secondary); margin:0.5rem 0;">Deeper guided reflection, hypnosis relaxation, or bedtime integration.</p>
+              <span class="badge badge-sage">~900 - 1300 words</span>
+            </div>
+            <div class="card card-interactive duration-card" onclick="selectDuration('loop', 0)">
+              <h3>Loop Mode</h3>
+              <p style="color:var(--text-secondary); margin:0.5rem 0;">Continuous background sound playback or repeating affirmative focus.</p>
+              <span class="badge badge-sage">Continuous</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BUILDER STEP 4: BACKGROUND SOUND SELECTION -->
+        <div id="builder-step-4" class="builder-step" style="display:none;">
+          <div style="display:flex; gap:1rem; margin-bottom:1.5rem; border-bottom:1px solid var(--border-light); padding-bottom:0.5rem;">
+            <button class="sound-tab active" onclick="switchSoundCategory('white')">White Noise (10)</button>
+            <button class="sound-tab" onclick="switchSoundCategory('pink')">Pink Noise (10)</button>
+            <button class="sound-tab" onclick="switchSoundCategory('brown')">Brown Noise (10)</button>
+          </div>
+
+          <div id="sound-grid" class="grid-3">
+            <!-- Rendered Dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- BUILDER STEP 5: REVIEW & CONSENT -->
+        <div id="builder-step-5" class="builder-step" style="display:none;">
+          <div class="card" style="margin-bottom:1.5rem;">
+            <h3 style="margin-bottom:1rem; font-family:var(--font-serif);">Session Configuration Summary</h3>
+            <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:1rem; font-size:0.95rem;">
+              <div><strong>Selected Modality:</strong> <span id="review-service">--</span></div>
+              <div><strong>Presenting Concern:</strong> <span id="review-problem">--</span></div>
+              <div><strong>Duration:</strong> <span id="review-duration">--</span></div>
+              <div><strong>Background Sound:</strong> <span id="review-sound">--</span></div>
+            </div>
+          </div>
+
+          <div class="card" style="background:var(--bg-surface-elevated); margin-bottom:1.5rem;">
+            <h4 style="margin-bottom:0.5rem;">Safety Consent & Acknowledgement</h4>
+            <div style="display:flex; flex-direction:column; gap:0.75rem; font-size:0.9rem;">
+              <label style="display:flex; align-items:flex-start; gap:0.5rem;">
+                <input type="checkbox" id="consent-check-1" onchange="validateConsent()">
+                <span>I understand that this session is intended for general wellness and is not a substitute for medical or mental health treatment.</span>
+              </label>
+              <label style="display:flex; align-items:flex-start; gap:0.5rem;">
+                <input type="checkbox" id="consent-check-2" onchange="validateConsent()">
+                <span>I confirm that I am in a safe environment and will not listen while driving or operating machinery.</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step Controls Bar -->
+        <div style="display:flex; justify-content:space-between; margin-top:2rem; border-top:1px solid var(--border-light); padding-top:1rem;">
+          <button id="builder-prev-btn" class="btn btn-secondary" onclick="prevBuilderStep()" disabled>Back</button>
+          <button id="builder-next-btn" class="btn btn-primary" onclick="nextBuilderStep()">Continue &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 3: GENERATING LOADING STATE ================= -->
+      <section id="view-generating" class="view-screen" style="text-align:center; padding: 4rem 1rem;">
+        <div style="max-width: 500px; margin: 0 auto;">
+          <div class="waveform-visual" style="justify-content:center; margin-bottom:2rem; scale:1.5;">
+            <div class="waveform-bar"></div><div class="waveform-bar"></div><div class="waveform-bar"></div><div class="waveform-bar"></div><div class="waveform-bar"></div>
+          </div>
+          <h2 style="font-family: var(--font-serif); margin-bottom: 0.5rem;" id="gen-status-text">Structuring your session...</h2>
+          <p style="color:var(--text-secondary); font-size:0.95rem; margin-bottom:2rem;">Applying evidence-informed wellness frameworks and calibrating voice pacing.</p>
+          <div style="width:100%; height:8px; background:var(--border-light); border-radius:var(--radius-full); overflow:hidden;">
+            <div id="gen-progress-bar" style="width:0%; height:100%; background:var(--brand-primary); transition:width 0.4s ease;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 4: AUDIO PLAYER & SCRIPT DISPLAY ================= -->
+      <section id="view-player" class="view-screen">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+          <div>
+            <span class="badge badge-sage" id="player-badge-service">Guided Meditation</span>
+            <h2 id="player-session-title" style="font-family: var(--font-serif); font-size: 1.8rem; margin-top:0.25rem;">Release the Day: Stress Reset</h2>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-secondary btn-sm" onclick="saveCurrentSession()">Save Session</button>
+            <button class="btn btn-outline btn-sm" onclick="switchView('builder')">Edit Choices</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Left Column: Audio Controls & Mixer -->
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="text-align:center; padding: 2rem 0; background:var(--bg-accent); border-radius:var(--radius-md); margin-bottom:1.5rem;">
+                <div class="waveform-visual" style="justify-content:center; height:40px;">
+                  <div class="waveform-bar"></div><div class="waveform-bar"></div><div class="waveform-bar"></div><div class="waveform-bar"></div><div class="waveform-bar"></div>
+                </div>
+                <div style="margin-top:1rem; font-size:0.85rem; color:var(--text-muted);" id="player-timer-display">00:00 / 05:00</div>
+              </div>
+
+              <!-- Main Playback Button -->
+              <div style="display:flex; justify-content:center; gap:1rem; align-items:center; margin-bottom:2rem;">
+                <button class="btn btn-secondary" onclick="restartAudio()">Restart</button>
+                <button id="player-main-play-btn" class="btn btn-primary btn-lg" style="width:70px; height:70px; border-radius:50%; padding:0;" onclick="toggleAudioPlayback()">▶</button>
+                <button class="btn btn-secondary" onclick="stopAudio()">Stop</button>
+              </div>
+
+              <!-- Mixer Sliders -->
+              <div style="display:flex; flex-direction:column; gap:1rem; background:var(--bg-surface-elevated); padding:1rem; border-radius:var(--radius-md);">
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:0.25rem;">
+                    <span>Voice Volume</span>
+                    <span id="voice-vol-val">80%</span>
+                  </div>
+                  <input type="range" id="voice-volume" min="0" max="100" value="80" style="width:100%" oninput="adjustVoiceVolume(this.value)">
+                </div>
+
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:0.25rem;">
+                    <span>Background Sound Volume (<span id="player-sound-name">Rainfall</span>)</span>
+                    <span id="bg-vol-val">30%</span>
+                  </div>
+                  <input type="range" id="bg-volume" min="0" max="100" value="30" style="width:100%" oninput="adjustBgVolume(this.value)">
+                </div>
+
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:0.25rem;">
+                    <span>Pacing Speed</span>
+                    <span id="speed-val">1.0x</span>
+                  </div>
+                  <input type="range" id="speech-rate" min="0.7" max="1.3" step="0.1" value="1.0" style="width:100%" oninput="adjustSpeechRate(this.value)">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Script Text & Modifiers -->
+          <div class="card" style="display:flex; flex-direction:column;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+              <h3 style="font-size:1.1rem;">Generated Session Script</h3>
+              <span class="badge badge-sage">Interactive Edit</span>
+            </div>
+
+            <!-- Quick Script Adjustment Toolbar -->
+            <div style="display:flex; gap:0.35rem; flex-wrap:wrap; margin-bottom:1rem;">
+              <button class="btn btn-secondary btn-sm" onclick="modifyScript('gentle')">Make Gentler</button>
+              <button class="btn btn-secondary btn-sm" onclick="modifyScript('shorten')">Shorten</button>
+              <button class="btn btn-secondary btn-sm" onclick="modifyScript('breathing')">+ Breathing</button>
+            </div>
+
+            <textarea id="script-text-editor" style="width:100%; flex:1; min-height:250px; padding:1rem; border-radius:var(--radius-md); border:1px solid var(--border-light); background:var(--bg-surface); font-size:0.95rem; line-height:1.7; resize:vertical;"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 5: STANDALONE SOUND THERAPY ================= -->
+      <section id="view-sound-therapy" class="view-screen">
+        <div style="margin-bottom:2rem;">
+          <h1 style="font-family:var(--font-serif); font-size:2rem;">Sound Therapy Library</h1>
+          <p style="color:var(--text-secondary);">Non-verbal continuous acoustic soundscapes, pink noise, and brown noise frequencies.</p>
+        </div>
+
+        <div class="card" style="margin-bottom:2rem; background:linear-gradient(135deg, var(--bg-surface), var(--bg-accent));">
+          <h3 style="margin-bottom:1rem;">Active Multi-Sound Mixer</h3>
+          <div id="sound-mixer-active-layers" style="display:flex; flex-direction:column; gap:1rem;">
+            <!-- Active Layers Rendered Here -->
+            <p style="color:var(--text-muted); font-size:0.9rem;">Select a sound from below to add to your live ambient mix.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom:1rem;">Explore All Soundscapes</h3>
+        <div id="standalone-sound-grid" class="grid-3">
+          <!-- Populated Dynamically JS -->
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 6: SAVED SESSIONS ================= -->
+      <section id="view-saved-sessions" class="view-screen">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+          <div>
+            <h1 style="font-family:var(--font-serif); font-size:2rem;">Saved Sessions</h1>
+            <p style="color:var(--text-secondary);">Your personalized wellness audio library.</p>
+          </div>
+          <button class="btn btn-primary" onclick="switchView('builder')">+ Create New</button>
+        </div>
+
+        <div id="saved-sessions-container" class="grid-2">
+          <!-- Populated Dynamically via LocalStorage / Mock Data -->
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 7: DASHBOARD ================= -->
+      <section id="view-dashboard" class="view-screen">
+        <h1 style="font-family:var(--font-serif); font-size:2rem; margin-bottom:1.5rem;">Wellness Overview</h1>
+        
+        <div class="grid-4" style="margin-bottom:2rem;">
+          <div class="card">
+            <span style="color:var(--text-muted); font-size:0.85rem;">Completed Sessions</span>
+            <h2 style="font-size:2rem; margin-top:0.25rem;">12</h2>
+          </div>
+          <div class="card">
+            <span style="color:var(--text-muted); font-size:0.85rem;">Relaxation Time</span>
+            <h2 style="font-size:2rem; margin-top:0.25rem;">68 mins</h2>
+          </div>
+          <div class="card">
+            <span style="color:var(--text-muted); font-size:0.85rem;">Favorite Modality</span>
+            <h2 style="font-size:1.4rem; margin-top:0.5rem; color:var(--brand-primary);">Meditation</h2>
+          </div>
+          <div class="card">
+            <span style="color:var(--text-muted); font-size:0.85rem;">Current Streak</span>
+            <h2 style="font-size:2rem; margin-top:0.25rem;">4 Days</h2>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:2rem;">
+          <h3 style="margin-bottom:1rem; font-family:var(--font-serif);">Recent Wellness Activity</h3>
+          <p style="color:var(--text-secondary); font-size:0.95rem;">You listened to <strong>"Release the Day: Stress Reset"</strong> yesterday at 9:30 PM.</p>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 8: PRACTITIONER VOICE PROFILE ================= -->
+      <section id="view-voice-profile" class="view-screen">
+        <h1 style="font-family:var(--font-serif); font-size:2rem; margin-bottom:0.5rem;">Practitioner Voice Setup</h1>
+        <p style="color:var(--text-secondary); margin-bottom:2rem;">Configure simulated practitioner speech profiles for session narration.</p>
+
+        <div class="card" style="max-width:700px; margin-bottom:2rem;">
+          <div style="display:flex; gap:1.5rem; align-items:center; margin-bottom:1.5rem;">
+            <div style="width:70px; height:70px; border-radius:50%; background:var(--brand-soft); color:white; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1.5rem;">DR</div>
+            <div>
+              <h3>Dr. Elena Rostova</h3>
+              <p style="color:var(--text-secondary); font-size:0.9rem;">Default Practitioner Voice • English (Calm / Reflective)</p>
+              <span class="badge badge-sage" style="margin-top:0.25rem;">Consent Verified</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Voice Tone Emphasis</label>
+            <select class="form-control">
+              <option>Warm & Reflective (Default)</option>
+              <option>Slow & Somnolent (Sleep Optimized)</option>
+              <option>Clear & Directive (Mindfulness Focus)</option>
+            </select>
+          </div>
+
+          <div style="background:var(--bg-surface-elevated); padding:1rem; border-radius:var(--radius-md); font-size:0.85rem; color:var(--text-secondary);">
+            <strong>Voice Cloning Ethics Notice:</strong> AuraMind exclusively uses consenting practitioner audio profiles recorded under formal agreement. Unsanctioned voice synthesis is prohibited.
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 9: SAFETY & HELP ================= -->
+      <section id="view-safety" class="view-screen">
+        <h1 style="font-family:var(--font-serif); font-size:2rem; margin-bottom:1rem;">Safety & Crisis Support</h1>
+        
+        <div class="card" style="border-left:4px solid var(--accent-rose); margin-bottom:2rem;">
+          <h3 style="color:var(--accent-rose); margin-bottom:0.5rem;">Immediate Emergency Assistance</h3>
+          <p style="color:var(--text-secondary); margin-bottom:1rem;">If you or someone you know is in immediate danger or experiencing a life-threatening mental health emergency, please reach out to emergency resources right away:</p>
+          <ul style="list-style:disc; margin-left:1.5rem; font-size:0.95rem; color:var(--text-primary);">
+            <li><strong>US Crisis & Suicide Lifeline:</strong> Call or text 988</li>
+            <li><strong>Emergency Services:</strong> Call 911 (US) or 112 (EU)</li>
+            <li><strong>Crisis Text Line:</strong> Text HOME to 741741</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 10: SETTINGS ================= -->
+      <section id="view-settings" class="view-screen">
+        <h1 style="font-family:var(--font-serif); font-size:2rem; margin-bottom:1.5rem;">Preferences & Settings</h1>
+        
+        <div class="card" style="max-width:600px; display:flex; flex-direction:column; gap:1.5rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <strong>Dark Mode</strong>
+              <p style="color:var(--text-secondary); font-size:0.85rem;">Switch to low-light nocturnal colors</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="theme-toggle" onchange="toggleTheme()">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <strong>Dyslexia Friendly Font</strong>
+              <p style="color:var(--text-secondary); font-size:0.85rem;">Use open-letterform typography</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="dyslexia-toggle" onchange="toggleDyslexiaFont()">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 11: ADMIN PREVIEW ================= -->
+      <section id="view-admin" class="view-screen">
+        <h1 style="font-family:var(--font-serif); font-size:2rem; margin-bottom:1.5rem;">Admin Management Console</h1>
+        
+        <div class="grid-3" style="margin-bottom:2rem;">
+          <div class="card">
+            <span style="color:var(--text-muted); font-size:0.85rem;">Total Mock Users</span>
+            <h2>1,240</h2>
+          </div>
+          <div class="card">
+            <span style="color:var(--text-muted); font-size:0.85rem;">Generated Scripts</span>
+            <h2>8,920</h2>
+          </div>
+          <div class="card">
+            <span style="color:var(--text-muted); font-size:0.85rem;">System Health</span>
+            <h2 style="color:var(--brand-primary);">100% Nominal</h2>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:1rem;">Presenting Problem Management (50 Active)</h3>
+          <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:1rem;">All 50 clinical taxonomy problems are loaded into system memory and available for user selection.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Persistent Mini Player -->
+  <div id="mini-player" class="mini-player hidden">
+    <div style="display:flex; align-items:center; gap:1rem;">
+      <button class="btn btn-primary" id="mini-play-btn" style="width:40px; height:40px; border-radius:50%; padding:0;" onclick="toggleAudioPlayback()">▶</button>
+      <div>
+        <div style="font-weight:600; font-size:0.9rem;" id="mini-title">Release the Day</div>
+        <div style="font-size:0.75rem; color:var(--text-secondary);" id="mini-subtitle">Guided Meditation • Rainfall Background</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:1rem; align-items:center;">
+      <button class="btn btn-secondary btn-sm" onclick="switchView('player')">Expand Player</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dynamic Toast Container -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ==========================================================================
+   4. JAVASCRIPT APP LOGIC & MOCK DATA
+   ========================================================================== -->
+<script>
+/* ==========================================================================
+   MOCK DATA: 50 PRESENTING PROBLEMS & 30 SOUNDS
+   ========================================================================== */
+const PRESENTING_PROBLEMS = [
+  // Emotional & Mood (10)
+  { id: 'p1', cat: 'Emotional & Mood', title: 'Anxiety', sensitive: false },
+  { id: 'p2', cat: 'Emotional & Mood', title: 'Chronic Stress', sensitive: false },
+  { id: 'p3', cat: 'Emotional & Mood', title: 'Panic Attacks', sensitive: true },
+  { id: 'p4', cat: 'Emotional & Mood', title: 'Depression', sensitive: true },
+  { id: 'p5', cat: 'Emotional & Mood', title: 'Persistent Sadness', sensitive: false },
+  { id: 'p6', cat: 'Emotional & Mood', title: 'Mood Swings', sensitive: false },
+  { id: 'p7', cat: 'Emotional & Mood', title: 'Irritability & Anger', sensitive: false },
+  { id: 'p8', cat: 'Emotional & Mood', title: 'Emotional Numbness', sensitive: false },
+  { id: 'p9', cat: 'Emotional & Mood', title: 'Overwhelm & Burnout', sensitive: false },
+  { id: 'p10', cat: 'Emotional & Mood', title: 'Feeling Stuck in Life', sensitive: false },
+
+  // Thought Patterns (10)
+  { id: 'p11', cat: 'Thought Patterns', title: 'Negative Self-Talk', sensitive: false },
+  { id: 'p12', cat: 'Thought Patterns', title: 'Low Self-Esteem', sensitive: false },
+  { id: 'p13', cat: 'Thought Patterns', title: 'Lack of Confidence', sensitive: false },
+  { id: 'p14', cat: 'Thought Patterns', title: 'Imposter Syndrome', sensitive: false },
+  { id: 'p15', cat: 'Thought Patterns', title: 'Overthinking', sensitive: false },
+  { id: 'p16', cat: 'Thought Patterns', title: 'Rumination', sensitive: false },
+  { id: 'p17', cat: 'Thought Patterns', title: 'Catastrophic Thinking', sensitive: false },
+  { id: 'p18', cat: 'Thought Patterns', title: 'Perfectionism', sensitive: false },
+  { id: 'p19', cat: 'Thought Patterns', title: 'Fear of Failure', sensitive: false },
+  { id: 'p20', cat: 'Thought Patterns', title: 'Fear of Success', sensitive: false },
+
+  // Fear & Trauma (10)
+  { id: 'p21', cat: 'Fear & Trauma', title: 'Phobias', sensitive: false },
+  { id: 'p22', cat: 'Fear & Trauma', title: 'Social Anxiety', sensitive: false },
+  { id: 'p23', cat: 'Fear & Trauma', title: 'Performance Anxiety', sensitive: false },
+  { id: 'p24', cat: 'Fear & Trauma', title: 'PTSD or Trauma', sensitive: true },
+  { id: 'p25', cat: 'Fear & Trauma', title: 'Childhood Trauma', sensitive: true },
+  { id: 'p26', cat: 'Fear & Trauma', title: 'Fear of Rejection', sensitive: false },
+  { id: 'p27', cat: 'Fear & Trauma', title: 'Fear of Abandonment', sensitive: false },
+  { id: 'p28', cat: 'Fear & Trauma', title: 'Health Anxiety', sensitive: false },
+  { id: 'p29', cat: 'Fear & Trauma', title: 'Fear of Public Speaking', sensitive: false },
+  { id: 'p30', cat: 'Fear & Trauma', title: 'Nightmares & Sleep Fear', sensitive: false },
+
+  // Relationships (10)
+  { id: 'p31', cat: 'Relationships', title: 'Relationship Conflict', sensitive: false },
+  { id: 'p32', cat: 'Relationships', title: 'Communication Problems', sensitive: false },
+  { id: 'p33', cat: 'Relationships', title: 'Codependency', sensitive: false },
+  { id: 'p34', cat: 'Relationships', title: 'Trust Issues', sensitive: false },
+  { id: 'p35', cat: 'Relationships', title: 'Fear of Intimacy', sensitive: false },
+  { id: 'p36', cat: 'Relationships', title: 'Loneliness', sensitive: false },
+  { id: 'p37', cat: 'Relationships', title: 'Breakup Recovery', sensitive: false },
+  { id: 'p38', cat: 'Relationships', title: 'Family Conflict', sensitive: false },
+  { id: 'p39', cat: 'Relationships', title: 'Difficulty Setting Boundaries', sensitive: false },
+  { id: 'p40', cat: 'Relationships', title: 'Dating Anxiety', sensitive: false },
+
+  // Habits & Behaviour (10)
+  { id: 'p41', cat: 'Habits & Behaviour', title: 'Smoking Cessation', sensitive: true },
+  { id: 'p42', cat: 'Habits & Behaviour', title: 'Emotional Eating', sensitive: false },
+  { id: 'p43', cat: 'Habits & Behaviour', title: 'Nail Biting', sensitive: false },
+  { id: 'p44', cat: 'Habits & Behaviour', title: 'Procrastination', sensitive: false },
+  { id: 'p45', cat: 'Habits & Behaviour', title: 'Lack of Motivation', sensitive: false },
+  { id: 'p46', cat: 'Habits & Behaviour', title: 'Habit Control', sensitive: true },
+  { id: 'p47', cat: 'Habits & Behaviour', title: 'Insomnia & Poor Sleep', sensitive: false },
+  { id: 'p48', cat: 'Habits & Behaviour', title: 'Breaking Unwanted Habits', sensitive: false },
+  { id: 'p49', cat: 'Habits & Behaviour', title: 'Building Positive Habits', sensitive: false },
+  { id: 'p50', cat: 'Habits & Behaviour', title: 'Performance Optimization', sensitive: false }
+];
+
+const SOUND_LIBRARY = {
+  white: [
+    { id: 'w1', name: 'TV Static', freq: 'high' },
+    { id: 'w2', name: 'Radio Static', freq: 'high' },
+    { id: 'w3', name: 'Ceiling Fan', freq: 'med' },
+    { id: 'w4', name: 'Air Conditioner Hum', freq: 'med' },
+    { id: 'w5', name: 'Continuous Hair Dryer', freq: 'med' },
+    { id: 'w6', name: 'Steady Vacuum Run', freq: 'med' },
+    { id: 'w7', name: 'Shower Spray', freq: 'high' },
+    { id: 'w8', name: 'White Noise Machine', freq: 'high' },
+    { id: 'w9', name: 'Computer Fan Hum', freq: 'med' },
+    { id: 'w10', name: 'Air Purifier Flow', freq: 'med' }
+  ],
+  pink: [
+    { id: 'pk1', name: 'Steady Rainfall', freq: 'soft' },
+    { id: 'pk2', name: 'Wind Through Trees', freq: 'soft' },
+    { id: 'pk3', name: 'Gentle Ocean Waves', freq: 'soft' },
+    { id: 'pk4', name: 'Rustling Leaves', freq: 'soft' },
+    { id: 'pk5', name: 'Light Waterfall', freq: 'soft' },
+    { id: 'pk6', name: 'Flowing Stream', freq: 'soft' },
+    { id: 'pk7', name: 'Rain on Tent Canvas', freq: 'soft' },
+    { id: 'pk8', name: 'Distant Thunder Echo', freq: 'soft' },
+    { id: 'pk9', name: 'Forest Brook', freq: 'soft' },
+    { id: 'pk10', name: 'Calm Breeze Ambience', freq: 'soft' }
+  ],
+  brown: [
+    { id: 'b1', name: 'Strong Waterfall Roar', freq: 'deep' },
+    { id: 'b2', name: 'Heavy Ocean Surf', freq: 'deep' },
+    { id: 'b3', name: 'Deep Thunder Rumble', freq: 'deep' },
+    { id: 'b4', name: 'River Rapids', freq: 'deep' },
+    { id: 'b5', name: 'Distant Train Rumble', freq: 'deep' },
+    { id: 'b6', name: 'Airplane Cabin Low Hum', freq: 'deep' },
+    { id: 'b7', name: 'Subwoofer Bass Hum', freq: 'deep' },
+    { id: 'b8', name: 'Deep Storm Wind', freq: 'deep' },
+    { id: 'b9', name: 'Industrial Low Hum', freq: 'deep' },
+    { id: 'b10', name: 'Earthquake-like Resonant Hum', freq: 'deep' }
+  ]
+};
+
+/* ==========================================================================
+   STATE MANAGEMENT
+   ========================================================================== */
+let appState = {
+  currentView: 'landing',
+  builderStep: 1,
+  selectedService: 'meditation',
+  selectedProblem: 'Chronic Stress',
+  isSensitiveProblem: false,
+  selectedDurationKey: '3-5min',
+  selectedDurationSeconds: 300,
+  selectedSoundCategory: 'pink',
+  selectedSound: 'Steady Rainfall',
+  consentChecked: false,
+  isPlaying: false,
+  voiceVolume: 0.8,
+  bgVolume: 0.3,
+  speechRate: 1.0,
+  currentScriptText: '',
+  savedSessions: [
+    {
+      id: 'pre-1',
+      title: 'Release the Day: Stress Reset',
+      service: 'Guided Meditation',
+      problem: 'Chronic Stress',
+      duration: '3-5 Minutes',
+      sound: 'Steady Rainfall',
+      date: '2026-07-28',
+      script: 'Welcome to this 5-minute stress release session. Take a deep, gentle breath in through your nose... and slowly exhale out through your mouth. Notice any tension in your shoulders, and allow it to soften.'
+    }
+  ]
+};
+
+/* ==========================================================================
+   WEB AUDIO SYNTHESIZER (Noise Generator)
+   ========================================================================== */
+let audioCtx = null;
+let noiseNode = null;
+let gainNode = null;
+
+function initWebAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+}
+
+function startNoiseGenerator(type) {
+  initWebAudio();
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  
+  if (noiseNode) {
+    noiseNode.disconnect();
+  }
+
+  const bufferSize = audioCtx.sampleRate * 2;
+  const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  const data = buffer.getChannelData(0);
+
+  let lastOut = 0.0;
+  for (let i = 0; i < bufferSize; i++) {
+    const white = Math.random() * 2 - 1;
+    if (type === 'brown') {
+      data[i] = (lastOut + (0.02 * white)) / 1.02;
+      lastOut = data[i];
+      data[i] *= 3.5;
+    } else if (type === 'pink') {
+      data[i] = (white + lastOut) / 2;
+      lastOut = white;
+    } else {
+      data[i] = white * 0.15; // White noise
+    }
+  }
+
+  noiseNode = audioCtx.createBufferSource();
+  noiseNode.buffer = buffer;
+  noiseNode.loop = true;
+
+  gainNode = audioCtx.createGain();
+  gainNode.gain.value = appState.bgVolume;
+
+  noiseNode.connect(gainNode);
+  gainNode.connect(audioCtx.destination);
+  noiseNode.start();
+}
+
+function stopNoiseGenerator() {
+  if (noiseNode) {
+    try { noiseNode.stop(); } catch(e){}
+    noiseNode.disconnect();
+    noiseNode = null;
+  }
+}
+
+/* ==========================================================================
+   SYNTHETIC SPEECH ENGINE
+   ========================================================================== */
+function speakScript(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel(); // Stop current speech
+    
+    if (!text) return;
+    
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = appState.speechRate;
+    utterance.volume = appState.voiceVolume;
+
+    // Pick a calm voice if available
+    const voices = window.speechSynthesis.getVoices();
+    const calmVoice = voices.find(v => v.lang.includes('en') && v.name.includes('Natural')) || voices[0];
+    if (calmVoice) utterance.voice = calmVoice;
+
+    utterance.onend = () => {
+      appState.isPlaying = false;
+      updatePlaybackUI();
+    };
+
+    window.speechSynthesis.speak(utterance);
+    appState.isPlaying = true;
+    updatePlaybackUI();
+  }
+}
+
+function stopSpeech() {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+  appState.isPlaying = false;
+  updatePlaybackUI();
+}
+
+/* ==========================================================================
+   VIEW ROUTING & INTERACTION LOGIC
+   ========================================================================== */
+function switchView(viewId) {
+  appState.currentView = viewId;
+  document.querySelectorAll('.view-screen').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+
+  const targetScreen = document.getElementById(`view-${viewId}`);
+  if (targetScreen) targetScreen.classList.add('active');
+
+  const navItem = document.querySelector(`.nav-item[data-view="${viewId}"]`);
+  if (navItem) navItem.classList.add('active');
+
+  window.scrollTo(0, 0);
+}
+
+function showToast(message) {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = `✓ ${message}`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.remove();
+  }, 3000);
+}
+
+/* ==========================================================================
+   SESSION BUILDER MULTI-STEP CONTROLLER
+   ========================================================================== */
+function startBuilderWithService(serviceKey) {
+  appState.selectedService = serviceKey;
+  switchView('builder');
+  setBuilderStep(1);
+}
+
+function setBuilderStep(stepNum) {
+  appState.builderStep = stepNum;
+  document.querySelectorAll('.builder-step').forEach(s => s.style.display = 'none');
+  document.getElementById(`builder-step-${stepNum}`).style.display = 'block';
+
+  // Update Progress Header
+  const titles = [
+    'Step 1: Select Service Modality',
+    'Step 2: Choose Presenting Concern',
+    'Step 3: Choose Session Duration',
+    'Step 4: Select Background Soundscape',
+    'Step 5: Review & Confirm Safety'
+  ];
+  document.getElementById('builder-step-title').innerText = titles[stepNum - 1];
+  document.getElementById('builder-step-indicator').innerText = `Step ${stepNum} of 5`;
+  document.getElementById('builder-progress-bar').style.width = `${stepNum * 20}%`;
+
+  // Control Prev/Next buttons
+  document.getElementById('builder-prev-btn').disabled = (stepNum === 1);
+  const nextBtn = document.getElementById('builder-next-btn');
+  if (stepNum === 5) {
+    nextBtn.innerText = 'Generate Session ✨';
+    validateConsent();
+  } else {
+    nextBtn.innerText = 'Continue →';
+    nextBtn.disabled = false;
+  }
+
+  if (stepNum === 2) renderPresentingProblems();
+  if (stepNum === 4) renderSoundGrid();
+  if (stepNum === 5) renderReviewSummary();
+}
+
+function nextBuilderStep() {
+  if (appState.builderStep < 5) {
+    setBuilderStep(appState.builderStep + 1);
+  } else {
+    // Trigger Generation
+    triggerGenerationSequence();
+  }
+}
+
+function prevBuilderStep() {
+  if (appState.builderStep > 1) {
+    setBuilderStep(appState.builderStep - 1);
+  }
+}
+
+/* Step 1: Select Service */
+function selectService(serviceKey) {
+  appState.selectedService = serviceKey;
+  nextBuilderStep();
+}
+
+/* Step 2: Presenting Problems Render & Filter */
+function renderPresentingProblems() {
+  const container = document.getElementById('problem-categories-list');
+  container.innerHTML = '';
+
+  const categories = [...new Set(PRESENTING_PROBLEMS.map(p => p.cat))];
+  
+  categories.forEach(cat => {
+    const catProblems = PRESENTING_PROBLEMS.filter(p => p.cat === cat);
+    const catEl = document.createElement('div');
+    catEl.innerHTML = `
+      <h4 style="margin-bottom:0.75rem; font-size:1.05rem; color:var(--brand-primary);">${cat}</h4>
+      <div class="grid-3">
+        ${catProblems.map(p => `
+          <div class="card card-interactive problem-card ${appState.selectedProblem === p.title ? 'card-selected' : ''}" onclick="selectProblem('${p.title}', ${p.sensitive})">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.95rem; font-weight:500;">${p.title}</span>
+              ${p.sensitive ? '<span class="badge badge-amber">Caution</span>' : ''}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    container.appendChild(catEl);
+  });
+}
+
+function filterProblems() {
+  const query = document.getElementById('problem-search').value.toLowerCase();
+  const filtered = PRESENTING_PROBLEMS.filter(p => p.title.toLowerCase().includes(query) || p.cat.toLowerCase().includes(query));
+  
+  const container = document.getElementById('problem-categories-list');
+  container.innerHTML = `
+    <div class="grid-3">
+      ${filtered.map(p => `
+        <div class="card card-interactive problem-card ${appState.selectedProblem === p.title ? 'card-selected' : ''}" onclick="selectProblem('${p.title}', ${p.sensitive})">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.95rem; font-weight:500;">${p.title}</span>
+            ${p.sensitive ? '<span class="badge badge-amber">Caution</span>' : ''}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function selectProblem(problemTitle, isSensitive) {
+  appState.selectedProblem = problemTitle;
+  appState.isSensitiveProblem = isSensitive;
+  renderPresentingProblems();
+  document.getElementById('sensitive-caution-panel').style.display = isSensitive ? 'flex' : 'none';
+}
+
+/* Step 3: Duration */
+function selectDuration(key, seconds) {
+  appState.selectedDurationKey = key;
+  appState.selectedDurationSeconds = seconds;
+  nextBuilderStep();
+}
+
+/* Step 4: Sounds */
+function switchSoundCategory(catKey) {
+  appState.selectedSoundCategory = catKey;
+  document.querySelectorAll('.sound-tab').forEach(t => t.classList.remove('active'));
+  renderSoundGrid();
+}
+
+function renderSoundGrid() {
+  const container = document.getElementById('sound-grid');
+  const sounds = SOUND_LIBRARY[appState.selectedSoundCategory] || [];
+  
+  container.innerHTML = sounds.map(s => `
+    <div class="card card-interactive ${appState.selectedSound === s.name ? 'card-selected' : ''}" onclick="selectSound('${s.name}')">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+        <strong>${s.name}</strong>
+        <span class="badge badge-sage">${appState.selectedSoundCategory}</span>
+      </div>
+      <button class="btn btn-secondary btn-sm" style="width:100%; margin-top:0.5rem;" onclick="event.stopPropagation(); previewSound('${appState.selectedSoundCategory}')">
+        🔊 Preview Tone
+      </button>
+    </div>
+  `).join('');
+}
+
+function selectSound(soundName) {
+  appState.selectedSound = soundName;
+  renderSoundGrid();
+}
+
+function previewSound(category) {
+  startNoiseGenerator(category);
+  showToast(`Playing sample preview of ${category} noise`);
+  setTimeout(stopNoiseGenerator, 3000);
+}
+
+/* Step 5: Review & Consent */
+function renderReviewSummary() {
+  document.getElementById('review-service').innerText = appState.selectedService.toUpperCase();
+  document.getElementById('review-problem').innerText = appState.selectedProblem;
+  document.getElementById('review-duration').innerText = appState.selectedDurationKey;
+  document.getElementById('review-sound').innerText = appState.selectedSound;
+}
+
+function validateConsent() {
+  const c1 = document.getElementById('consent-check-1').checked;
+  const c2 = document.getElementById('consent-check-2').checked;
+  appState.consentChecked = c1 && c2;
+  document.getElementById('builder-next-btn').disabled = !appState.consentChecked;
+}
+
+/* ==========================================================================
+   GENERATION SEQUENCE & MOCK SCRIPT TEMPLATES
+   ========================================================================== */
+function triggerGenerationSequence() {
+  switchView('generating');
+  const bar = document.getElementById('gen-progress-bar');
+  const status = document.getElementById('gen-status-text');
+
+  const steps = [
+    { p: 20, t: 'Analyzing presenting problem...' },
+    { p: 50, t: 'Applying clinical wellness principles...' },
+    { p: 80, t: 'Synthesizing voice narration pacing...' },
+    { p: 100, t: 'Finalizing background soundscape...' }
+  ];
+
+  let idx = 0;
+  const interval = setInterval(() => {
+    if (idx < steps.length) {
+      bar.style.width = `${steps[idx].p}%`;
+      status.innerText = steps[idx].t;
+      idx++;
+    } else {
+      clearInterval(interval);
+      generateMockScript();
+      switchView('player');
+      showToast('Session generated successfully!');
+    }
+  }, 700);
+}
+
+function generateMockScript() {
+  const modality = appState.selectedService;
+  const problem = appState.selectedProblem;
+  
+  let script = "";
+  
+  if (modality === 'meditation') {
+    script = `Welcome to this guided meditation session focused on addressing ${problem}.\n\nFind a restful, comfortable position where your body feels supported. Take a long, slow breath in... feeling your chest expand... and release it completely.\n\nAs you hold space for ${problem} today, notice where tension resides in your body. Breathe softly into those areas. Allow your mind to drop into the quiet space between thoughts.\n\nYou are grounded. You are safe in this present moment.`;
+  } else if (modality === 'talk') {
+    script = `Hello. In this reflective session, we are holding space for your feelings around ${problem}.\n\nIt is completely natural to experience stress or discomfort when navigating ${problem}. Acknowledge these emotions without judgment.\n\nAsk yourself: what is one small area of clarity I can offer myself right now? Remember, progress is non-linear, and taking this moment for self-reflection is a meaningful step forward.`;
+  } else if (modality === 'hypnosis') {
+    script = `Allow yourself to sink deeply into deep relaxation.\n\nWith every gentle breath out, let go of conscious worry regarding ${problem}. Imagine a serene, safe sanctuary surrounding you.\n\nYour subconscious mind is open to positive alignment. You possess the innate capacity to respond to ${problem} with calm confidence and inner strength. Gradually, you will return to alertness feeling refreshed.`;
+  } else {
+    script = `Welcome to your customized ${modality} session for ${problem}. Take a gentle breath, settle into your quiet space, and let the acoustic sounds settle your mind.`;
+  }
+
+  appState.currentScriptText = script;
+  document.getElementById('script-text-editor').value = script;
+  document.getElementById('player-session-title').innerText = `${appState.selectedService.toUpperCase()}: ${problem}`;
+  document.getElementById('player-badge-service').innerText = appState.selectedService;
+  document.getElementById('player-sound-name').innerText = appState.selectedSound;
+}
+
+/* Script Editing Modifiers */
+function modifyScript(action) {
+  let text = document.getElementById('script-text-editor').value;
+  if (action === 'gentle') {
+    text = "Gently and softly: " + text.replace(/must|should/g, 'may consider');
+  } else if (action === 'shorten') {
+    text = text.split('. ').slice(0, 3).join('. ') + '.';
+  } else if (action === 'breathing') {
+    text = "[Take 3 slow deep breaths]...\n\n" + text;
+  }
+  document.getElementById('script-text-editor').value = text;
+  appState.currentScriptText = text;
+  showToast('Script updated');
+}
+
+/* ==========================================================================
+   AUDIO CONTROLS & PLAYBACK
+   ========================================================================== */
+function toggleAudioPlayback() {
+  if (appState.isPlaying) {
+    stopAudio();
+  } else {
+    startAudio();
+  }
+}
+
+function startAudio() {
+  const scriptText = document.getElementById('script-text-editor').value;
+  speakScript(scriptText);
+  startNoiseGenerator(appState.selectedSoundCategory);
+  appState.isPlaying = true;
+  updatePlaybackUI();
+  document.getElementById('mini-player').classList.remove('hidden');
+}
+
+function stopAudio() {
+  stopSpeech();
+  stopNoiseGenerator();
+  appState.isPlaying = false;
+  updatePlaybackUI();
+}
+
+function restartAudio() {
+  stopAudio();
+  startAudio();
+}
+
+function updatePlaybackUI() {
+  const playBtns = [document.getElementById('player-main-play-btn'), document.getElementById('mini-play-btn')];
+  playBtns.forEach(btn => {
+    if (btn) btn.innerText = appState.isPlaying ? '⏸' : '▶';
+  });
+}
+
+function adjustVoiceVolume(val) {
+  appState.voiceVolume = val / 100;
+  document.getElementById('voice-vol-val').innerText = `${val}%`;
+}
+
+function adjustBgVolume(val) {
+  appState.bgVolume = val / 100;
+  document.getElementById('bg-vol-val').innerText = `${val}%`;
+  if (gainNode) gainNode.gain.value = appState.bgVolume;
+}
+
+function adjustSpeechRate(val) {
+  appState.speechRate = parseFloat(val);
+  document.getElementById('speed-val').innerText = `${val}x`;
+}
+
+/* ==========================================================================
+   SAVED SESSIONS & STANDALONE SOUND THERAPY
+   ========================================================================== */
+function saveCurrentSession() {
+  const newSession = {
+    id: 'session-' + Date.now(),
+    title: document.getElementById('player-session-title').innerText,
+    service: appState.selectedService,
+    problem: appState.selectedProblem,
+    duration: appState.selectedDurationKey,
+    sound: appState.selectedSound,
+    date: new Date().toISOString().split('T')[0],
+    script: appState.currentScriptText
+  };
+
+  appState.savedSessions.push(newSession);
+  renderSavedSessions();
+  showToast('Session saved to library!');
+}
+
+function renderSavedSessions() {
+  const container = document.getElementById('saved-sessions-container');
+  if (!container) return;
+
+  container.innerHTML = appState.savedSessions.map(s => `
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
+        <div>
+          <span class="badge badge-sage">${s.service}</span>
+          <h3 style="font-size:1.1rem; margin-top:0.25rem;">${s.title}</h3>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="playSavedSession('${s.id}')">▶ Play</button>
+      </div>
+      <p style="color:var(--text-secondary); font-size:0.85rem; margin-bottom:1rem;">${s.script.substring(0, 100)}...</p>
+      <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted);">
+        <span>Created: ${s.date}</span>
+        <span>Sound: ${s.sound}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function playSavedSession(id) {
+  const session = appState.savedSessions.find(s => s.id === id);
+  if (session) {
+    appState.selectedService = session.service;
+    appState.selectedProblem = session.problem;
+    appState.currentScriptText = session.script;
+    
+    switchView('player');
+    document.getElementById('script-text-editor').value = session.script;
+    document.getElementById('player-session-title').innerText = session.title;
+    startAudio();
+  }
+}
+
+function renderStandaloneSoundLibrary() {
+  const container = document.getElementById('standalone-sound-grid');
+  if (!container) return;
+
+  const allSounds = [
+    ...SOUND_LIBRARY.white.map(s => ({ ...s, cat: 'white' })),
+    ...SOUND_LIBRARY.pink.map(s => ({ ...s, cat: 'pink' })),
+    ...SOUND_LIBRARY.brown.map(s => ({ ...s, cat: 'brown' }))
+  ];
+
+  container.innerHTML = allSounds.map(s => `
+    <div class="card card-interactive" onclick="startNoiseGenerator('${s.cat}'); showToast('Playing ${s.name}');">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+        <strong>${s.name}</strong>
+        <span class="badge badge-sage">${s.cat}</span>
+      </div>
+      <p style="font-size:0.8rem; color:var(--text-secondary);">Continuous synthesized acoustic loop</p>
+    </div>
+  `).join('');
+}
+
+/* ==========================================================================
+   THEME & ACCESSIBILITY TOGGLES
+   ========================================================================== */
+function toggleTheme() {
+  document.body.classList.toggle('dark-theme');
+}
+
+function toggleDyslexiaFont() {
+  document.body.classList.toggle('dyslexia-font');
+}
+
+/* ==========================================================================
+   INITIALIZATION
+   ========================================================================== */
+window.addEventListener('DOMContentLoaded', () => {
+  renderPresentingProblems();
+  renderSavedSessions();
+  renderStandaloneSoundLibrary();
+});
+</script>
+</body>
+</html>
